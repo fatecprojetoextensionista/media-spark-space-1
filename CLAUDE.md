@@ -479,3 +479,10 @@ Comentários que existiam no código foram mantidos; a regra vale para código n
 - `\s` em regex do JavaScript já cobre o espaço não separável (`&nbsp;`), por isso não há ` ` explícito.
 - `src/lib/limiteImagem.ts` (`LIMITE_IMAGEM_MB = 2`, `erroDaImagem`) valida todo upload de imagem: capa e foto do autor (`AdminArticles`), imagens do texto (`RichTextEditor`, antes 10 MB), foto do integrante (`AdminAuthors`, antes 5 MB) e capa do vídeo (`AdminVideos`, antes sem limite). A mensagem diz o tamanho do arquivo e sugere squoosh.app ou tinypng.com. Validação só no navegador; o bucket `media` não tem limite próprio configurado por nós.
 - Formatação testada em Node com jsdom; não testado em navegador.
+
+### Manual do Autor na página Sobre (28/11/2026)
+
+- Nova seção "Manual do Autor" em `About.tsx`, logo abaixo do "Manual de Identidade Visual", no mesmo formato de carrossel, com crédito "Desenvolvido por: Camila Helena Nogueira." e link "Baixar em PDF".
+- As 10 páginas vêm do PDF "Manual de postagem (horizontal)" do usuário, convertidas fora do projeto (pdf.js + `@napi-rs/canvas` + `sharp`, nada disso ficou como dependência) para `src/assets/manual-autor/manual-autor-01..10.webp`, 1600x900, entre 15 e 75 KB cada. O PDF original fica em `public/manual-do-autor-techin.pdf` (cerca de 5,6 MB), servido em `/manual-do-autor-techin.pdf`.
+- `paginasManualAutor` carrega as imagens com `import.meta.glob` (ordem pelo nome do arquivo) e monta o `alt` de cada uma a partir de `TITULOS_MANUAL_AUTOR` ("Manual do Autor, página N de 10. ..."). Para trocar o manual, substituir os `.webp` mantendo os nomes, ajustar os títulos e trocar o PDF.
+- Imagens com `loading="lazy"`. Visto no navegador local (`/sobre`, modo claro).

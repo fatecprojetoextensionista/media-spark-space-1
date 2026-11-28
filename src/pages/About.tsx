@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { BookOpen, Target, Compass, Users, Heart, Linkedin, Mail } from "lucide-react";
+import { BookOpen, Target, Compass, Users, Heart, Linkedin, Mail, FileText, Download } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { 
   Carousel, 
@@ -34,6 +34,28 @@ interface Author {
   role_type: 'autor' | 'desenvolvedor' | 'orientador';
   semestre_entrada?: string | null;
 }
+
+const TITULOS_MANUAL_AUTOR = [
+  "Capa: Como publicar seu artigo no TechIn",
+  "Antes de começar: o que separar antes de enviar o artigo",
+  "Passo 1: crie a sua conta pela Área do Autor",
+  "Passo 2: comece um artigo novo",
+  "Passo 3: escolha entre HTML e editor visual",
+  "Passo 4: escreva e adicione imagens no texto",
+  "Passo 5: como pegar o link de uma imagem",
+  "Passo 6: finalize os detalhes do artigo",
+  "Passo 7: salve o rascunho ou envie para revisão",
+  "Encerramento: espero ter ajudado",
+];
+
+const paginasManualAutor = Object.entries(
+  import.meta.glob<string>("../assets/manual-autor/*.webp", { eager: true, import: "default" }),
+)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([, img], i) => ({
+    img,
+    alt: `Manual do Autor, página ${i + 1} de 10. ${TITULOS_MANUAL_AUTOR[i] ?? ""}`.trim(),
+  }));
 
 const SEM_SEMESTRE = "Outros";
 
@@ -191,6 +213,49 @@ export default function About() {
           <div className="text-right px-10">
             <p className="text-xs text-muted-foreground italic">
               Desenvolvido por: Quéren Hapuque, Victoria Vieira Resende.
+            </p>
+          </div>
+        </div>
+
+        <div className="space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-2">
+            <div className="flex items-center space-x-3">
+              <FileText className="text-primary" size={24} aria-hidden="true" />
+              <h2 className="text-2xl font-bold tracking-tight">Manual do Autor</h2>
+            </div>
+            <a
+              href="/manual-do-autor-techin.pdf"
+              download
+              className="inline-flex items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+              <Download size={16} aria-hidden="true" />
+              Baixar em PDF
+            </a>
+          </div>
+          <p className="text-muted-foreground">
+            Passo a passo para criar sua conta, escrever seu artigo e enviar para revisão.
+          </p>
+
+          <div className="w-full relative px-10">
+            <Carousel className="w-full shadow-sm rounded-xl overflow-hidden border border-border bg-card">
+              <CarouselContent>
+                {paginasManualAutor.map((pagina) => (
+                  <CarouselItem key={pagina.img}>
+                    <div className="relative aspect-[16/9] w-full bg-muted flex items-center justify-center">
+                      <img src={pagina.img} alt={pagina.alt} loading="lazy" className="w-full h-full object-contain" />
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+
+              <CarouselPrevious className="absolute left-2 top-1/2 -translate-y-1/2 bg-popover/80 text-popover-foreground hover:bg-popover hover:text-popover-foreground shadow-sm border border-border" />
+              <CarouselNext className="absolute right-2 top-1/2 -translate-y-1/2 bg-popover/80 text-popover-foreground hover:bg-popover hover:text-popover-foreground shadow-sm border border-border" />
+            </Carousel>
+          </div>
+
+          <div className="text-right px-10">
+            <p className="text-xs text-muted-foreground italic">
+              Desenvolvido por: Camila Helena Nogueira.
             </p>
           </div>
         </div>
